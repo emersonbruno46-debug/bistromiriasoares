@@ -52,6 +52,17 @@
 .link:hover, .link:focus-visible { color: var(--color-creme); padding-inline: 24px; }
 .link:hover::before, .link:focus-visible::before { transform: scaleY(1); }
 
+.name { display: inline-flex; align-items: baseline; gap: clamp(14px, 2vw, 28px); }
+.num {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--color-blue);
+  transition: color 0.4s var(--ease), transform 0.5s var(--ease);
+}
+.link:hover .num, .link:focus-visible .num { color: var(--color-creme); transform: translateX(4px); }
+
 .arrow {
   flex: none;
   width: 48px; height: 48px;

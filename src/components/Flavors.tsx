@@ -50,7 +50,10 @@ export const Flavors: React.FC = () => {
                     className={styles.link}
                     aria-label={`${c} — ver no Instagram`}
                   >
-                    <span>{c}</span>
+                    <span className={styles.name}>
+                      <span className={styles.num} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                      {c}
+                    </span>
                     <span className={styles.arrow} aria-hidden="true">
                       <ArrowUpRight size={22} />
                     </span>
