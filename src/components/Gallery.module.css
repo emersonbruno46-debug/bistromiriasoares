@@ -28,6 +28,15 @@
 .pin .card:nth-of-type(odd) { margin-bottom: 8vh; }
 .pin .end { flex: none; width: 8vw; }
 
+.progressWrap {
+  position: absolute;
+  left: var(--gutter); right: var(--gutter); bottom: 36px;
+  display: flex; align-items: center; gap: 20px;
+}
+.count { font-variant-numeric: tabular-nums; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.16em; color: var(--color-blue); }
+.bar { position: relative; flex: 1; height: 1.5px; background: rgba(77, 17, 16, 0.2); }
+.barFill { position: absolute; inset: 0; background: var(--color-vinho); transform-origin: left; }
+
 .title { font-size: clamp(2.5rem, 8.5vw, 6.5rem); }
 .hint { margin-top: 22px; font-size: 1rem; color: var(--color-text-muted); display: flex; align-items: center; gap: 10px; }
 

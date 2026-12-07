@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { MoveRight } from 'lucide-react';
 import { SITE_CONTENT } from '../data/content';
 import { useMediaQuery } from '../hooks/useMediaQuery';
@@ -36,6 +36,8 @@ export const Gallery: React.FC = () => {
 
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end end'] });
   const x = useTransform(scrollYProgress, [0, 1], [0, -dist]);
+  const [progressValue, setProgressValue] = useState(0);
+  useMotionValueEvent(scrollYProgress, 'change', (v) => setProgressValue(Math.min(0.999, Math.max(0, v))));
 
   const intro = (
     <div className={styles.intro}>
@@ -76,6 +78,16 @@ export const Gallery: React.FC = () => {
             {cards}
             <span className={styles.end} aria-hidden="true" />
           </motion.div>
+          <div className={styles.progressWrap} aria-hidden="true">
+            <span className={styles.count}>
+              {String(Math.min(space.gallery.length, Math.floor(progressValue * space.gallery.length) + 1)).padStart(2, '0')}
+              {' / '}
+              {String(space.gallery.length).padStart(2, '0')}
+            </span>
+            <span className={styles.bar}>
+              <motion.span className={styles.barFill} style={{ scaleX: scrollYProgress }} />
+            </span>
+          </div>
         </div>
       ) : (
         <>

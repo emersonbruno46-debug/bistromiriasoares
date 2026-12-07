@@ -48,8 +48,8 @@
 }
 .navLink:hover::after { transform: scaleX(1); transform-origin: left; }
 
-.cta.btn { display: none; }
-.cta.btn { min-height: 46px; padding: 10px 24px; }
+.cta:global(.btn) { display: none; }
+.cta:global(.btn) { min-height: 46px; padding: 10px 24px; }
 
 .menuButton {
   width: 48px; height: 48px;
@@ -93,7 +93,7 @@
 
 @media (min-width: 900px) {
   .navDesktop { display: flex; }
-  .cta.btn { display: inline-flex; }
+  .cta:global(.btn) { display: inline-flex; }
   .menuButton { display: none; }
   .logo { width: 88px; }
   .scrolled .cta { --btn-hover: var(--color-blue); background: var(--color-vinho); color: var(--color-creme); border-color: var(--color-vinho); }
